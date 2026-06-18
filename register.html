@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | DevPortal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="css/auth.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <span class="brand-bracket">&lt;</span>Dev<span class="brand-slash">/</span><span class="brand-bracket">&gt;</span>
+      </a>
+      <div class="ms-auto d-flex gap-3 align-items-center">
+        <span class="text-muted small">Have an account?</span>
+        <a href="login.html" class="btn btn-outline-primary btn-sm px-4">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <!-- LEFT PANEL -->
+    <div class="auth-left d-none d-lg-flex">
+      <div class="left-content">
+        <div class="left-badge mb-4">
+          <i class="fas fa-rocket me-2"></i> Get Started Free
+        </div>
+        <h2 class="left-title">Join the<br>Community <span>🚀</span></h2>
+        <p class="left-sub">Create your account and start building amazing projects today.</p>
+        <div class="feature-list mt-5">
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Free forever plan</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> No credit card required</div>
+          <div class="feature-item"><i class="fas fa-check-circle"></i> Cancel anytime</div>
+        </div>
+        <div class="left-orb orb1"></div>
+        <div class="left-orb orb2"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-sub">Fill in the details below to get started</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps mb-4">
+          <div class="step active" id="step1Dot"><span>1</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="step2Dot"><span>2</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="step3Dot"><span>3</span></div>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-floating-custom mb-4">
+            <label>Full Name</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="regName" class="auth-input" placeholder="John Doe" autocomplete="name">
+              <span class="input-status"></span>
+            </div>
+            <div class="field-error" id="regNameErr"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-floating-custom mb-4">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="regEmail" class="auth-input" placeholder="you@example.com" autocomplete="email">
+              <span class="input-status"></span>
+            </div>
+            <div class="field-error" id="regEmailErr"></div>
+            <!-- AJAX check result -->
+            <div class="ajax-check-msg" id="emailCheckMsg"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-floating-custom mb-4">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="regPassword" class="auth-input" placeholder="Min. 8 characters" autocomplete="new-password">
+              <button type="button" class="toggle-pass" onclick="togglePass('regPassword', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="regPasswordErr"></div>
+            <!-- Password Strength -->
+            <div class="password-strength mt-2">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel">Enter password</span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-floating-custom mb-4">
+            <label>Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="regConfirm" class="auth-input" placeholder="Re-enter your password" autocomplete="new-password">
+              <button type="button" class="toggle-pass" onclick="togglePass('regConfirm', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="field-error" id="regConfirmErr"></div>
+          </div>
+
+          <!-- Terms -->
+          <div class="custom-check mb-4">
+            <input type="checkbox" id="terms" class="custom-check-input">
+            <label for="terms" class="custom-check-label">
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+          <div class="field-error mb-3" id="termsErr"></div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-auth w-100 mb-4" id="registerBtn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner d-none"><i class="fas fa-circle-notch fa-spin"></i></span>
+            <i class="fas fa-arrow-right ms-2 btn-arrow"></i>
+          </button>
+
+          <div class="divider mb-4"><span>or sign up with</span></div>
+
+          <div class="social-auth mb-4">
+            <button type="button" class="social-btn" onclick="socialLogin('Google')">
+              <i class="fab fa-google"></i> Google
+            </button>
+            <button type="button" class="social-btn" onclick="socialLogin('GitHub')">
+              <i class="fab fa-github"></i> GitHub
+            </button>
+          </div>
+
+          <p class="text-center auth-switch">
+            Already have an account? <a href="login.html">Sign in</a>
+          </p>
+        </form>
+
+        <div id="ajaxStatus" class="ajax-status d-none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Password strength
+    document.getElementById('regPassword').addEventListener('input', function() {
+      checkPasswordStrength(this.value);
+    });
+
+    // AJAX email check on blur
+    document.getElementById('regEmail').addEventListener('blur', function() {
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)) {
+        checkEmailExists(this.value);
+      }
+    });
+
+    // Step progress dots
+    ['regName','regEmail','regPassword','regConfirm'].forEach((id, i) => {
+      document.getElementById(id).addEventListener('input', () => {
+        const filled = ['regName','regEmail','regPassword','regConfirm'].filter(x => document.getElementById(x).value.length > 0).length;
+        updateSteps(filled);
+      });
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name     = document.getElementById('regName');
+      const email    = document.getElementById('regEmail');
+      const password = document.getElementById('regPassword');
+      const confirm  = document.getElementById('regConfirm');
+      const terms    = document.getElementById('terms');
+
+      if (name.value.trim().length < 2) {
+        showError(name, 'regNameErr', 'Name must be at least 2 characters.'); valid = false;
+      } else clearError(name, 'regNameErr');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        showError(email, 'regEmailErr', 'Please enter a valid email.'); valid = false;
+      } else clearError(email, 'regEmailErr');
+
+      if (password.value.length < 8) {
+        showError(password, 'regPasswordErr', 'Password must be at least 8 characters.'); valid = false;
+      } else clearError(password, 'regPasswordErr');
+
+      if (password.value !== confirm.value) {
+        showError(confirm, 'regConfirmErr', 'Passwords do not match.'); valid = false;
+      } else clearError(confirm, 'regConfirmErr');
+
+      if (!terms.checked) {
+        document.getElementById('termsErr').textContent = 'You must agree to the terms.'; valid = false;
+      } else document.getElementById('termsErr').textContent = '';
+
+      if (!valid) return;
+
+      const btn = document.getElementById('registerBtn');
+      setLoading(btn, true);
+
+      setTimeout(() => {
+        setLoading(btn, false);
+        showAjaxStatus('success', '✅ Account created! Redirecting to login...');
+        setTimeout(() => window.location.href = 'login.html', 1800);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
